@@ -11,6 +11,7 @@ export default function ExoState() {
   const incrementCounter = () => {
     console.log("counter :", counter);
     setCounter(counter + 1);
+    setCounter((prev) => prev + 1); // Pour que les deux instructions soient pris en compte
     console.log("counter :", counter);
   }
 
@@ -20,7 +21,8 @@ export default function ExoState() {
         <Ionicons name="arrow-back" size={24} color="#000" />
       </Pressable>
 
-      <Text style={{ fontSize: 24, marginBottom: 4 }}>{`Compteur : ${counter}`}</Text>
+      <Text style={{ fontSize: 24, marginBottom: 4 }}>{`Exo 1 - UseState`}</Text>
+      <Text style={{ fontSize: 18, }}>{`Compteur : ${counter}`}</Text>
       <Button title="Incrémenter le compteur" onPress={incrementCounter} color="black" />
       <Button title="Réinitialiser le compteur" onPress={() => setCounter(0)} color="black" />
     </View>

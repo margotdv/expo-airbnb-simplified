@@ -1,18 +1,19 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function ExoEffect() {
   const router = useRouter();
-
   const [counter, setCounter] = useState(0);
 
-  const incrementCounter = () => {
-    console.log("counter :", counter);
-    setCounter(counter + 1);
-    console.log("counter :", counter);
-  }
+  useEffect(() => {
+    console.log("mount");
+  }, [])
+  
+  useEffect(() => {
+    console.log("counter:", counter)
+  }, [counter]);
 
   return (
     <View style={{padding: 20, gap: 8}}>
@@ -20,8 +21,9 @@ export default function ExoEffect() {
         <Ionicons name="arrow-back" size={24} color="#000" />
       </Pressable>
 
-      <Text style={{ fontSize: 24, marginBottom: 4 }}>{`Compteur : ${counter}`}</Text>
-      <Button title="Incrémenter le compteur" onPress={incrementCounter} color="black" />
+      <Text style={{ fontSize: 24, marginBottom: 4 }}>{`Exo 2 - UseEffect`}</Text>
+      <Text style={{ fontSize: 18 }}>{`Compteur : ${counter}`}</Text>
+      <Button title="Incrémenter le compteur" onPress={() => setCounter(counter + 1)} color="black" />
       <Button title="Réinitialiser le compteur" onPress={() => setCounter(0)} color="black" />
     </View>
   )
